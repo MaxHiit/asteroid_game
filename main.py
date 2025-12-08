@@ -6,6 +6,7 @@ from asteroidfield import AsteroidField
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_event, log_state
 from player import Player
+from shot import Shot
 
 print("Starting Asteroids")
 print(f"Screen width: {SCREEN_WIDTH}")
@@ -19,23 +20,28 @@ def main():
     # Init pygame
     pygame.init()
 
-    # Set game window screen
+    # Create GUI window as `screen` object
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
     # FPS
     clock = pygame.time.Clock()
     dt = 0
 
-    # Init player in middle of the screen
+    # Setup groups
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
+
+    # Set groups
     Player.containers = (updatable, drawable)
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = updatable
+    Shot.containers = (shots, updatable, drawable)
+
+    # Spawn player
     player = Player(mid_width, mid_height)
 
-    asteroids = pygame.sprite.Group()
-    Asteroid.containers = (asteroids, updatable, drawable)
-
-    AsteroidField.containers = updatable
     asteroid_field = AsteroidField()
 
     # Game loop
@@ -55,18 +61,21 @@ def main():
         for object in drawable:
             object.draw(screen)
 
-        # Limit the framerate to 60 FPS
+        # limit the framerate to a maximum of 60FPS
+        # this also returns the delta-time that has passed since the last
+        # time Clock.tick() has been called
+        # The argument to `tick` is the intended framerate in FPS
         dt = clock.tick(60) / 1000
         updatable.update(dt)
 
+        # Spawn asteroids
         for asteroid in asteroids:
             if player.collides_with(asteroid):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
 
-
-        # Refresh screen ( call a the very last )
+        # Draw the surface to the actual display
         pygame.display.flip()
 
 
