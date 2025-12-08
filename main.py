@@ -68,12 +68,20 @@ def main():
         dt = clock.tick(60) / 1000
         updatable.update(dt)
 
-        # Spawn asteroids
+        # Determine if asteroids hit player
         for asteroid in asteroids:
             if player.collides_with(asteroid):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+
+        # Determine if asteroids hit player
+        for asteroid in asteroids:
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    asteroid.split()
 
         # Draw the surface to the actual display
         pygame.display.flip()
