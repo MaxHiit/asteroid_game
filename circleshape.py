@@ -2,10 +2,12 @@ import pygame
 
 # Base class for game objects
 class CircleShape(pygame.sprite.Sprite):
+    containers: tuple[pygame.sprite.Group, ...] | pygame.sprite.Group | None = None
+
     def __init__(self, x, y, radius):
         # we will be using this later
-        if hasattr(self, "containers"):
-            super().__init__(self.containers)
+        if self.containers is not None:
+            super().__init__(*self.containers)
         else:
             super().__init__()
 
