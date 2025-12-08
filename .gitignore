@@ -7,7 +7,13 @@ wheels/
 *.egg-info
 
 # Virtual environments
+.env
 .venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
 
-# game stuff
-game_state.jsonl
+# Debugging logs
+game_*.jsonl
